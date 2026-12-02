@@ -326,6 +326,7 @@ public class OidcController : ControllerBase
                 DeviceId = request.DeviceId ?? Guid.NewGuid().ToString(),
                 DeviceName = request.DeviceName ?? "OIDC",
                 UserId = userId
+                RemoteEndPoint = HttpContext.Connection.RemoteIpAddress?.ToString()
             };
 
             var authResult = await _sessionManager.AuthenticateDirect(authRequest).ConfigureAwait(false);
